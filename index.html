@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مُتْـنَظِّم - قائمة المهام والخطط</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <h1>مُتْـنَظِّم</h1>
+                <p>تم انشاء هذا الموقع لترتيب الافكار الخاصة ب زياد آت</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="notes">الملاحظات</button>
+                <button class="nav-btn" data-view="plans">الخطط</button>
+                <button class="nav-btn" data-view="completed">المكتملة</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Notes View -->
+            <section id="notes-view" class="view active">
+                <div class="notes-section">
+                    <div class="section-header">
+                        <h2>ملاحظاتي</h2>
+                        <p>سجل أفكارك ومهامك اليومية</p>
+                    </div>
+                    
+                    <form class="add-note-form">
+                        <div class="form-group">
+                            <textarea 
+                                id="noteInput" 
+                                placeholder="اكتب ملاحظتك هنا..." 
+                                rows="4"
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            إضافة ملاحظة
+                        </button>
+                    </form>
+
+                    <div class="notes-controls">
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" data-filter="all">الكل</button>
+                            <button class="filter-btn" data-filter="active">نشطة</button>
+                            <button class="filter-btn" data-filter="completed">مكتملة</button>
+                        </div>
+                        <div class="notes-stats">
+                            <span>المجموع: <strong id="totalNotes">0</strong></span>
+                            <span>مكتملة: <strong id="completedNotes">0</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="notes-list" id="notesList">
+                        <!-- Notes will be added here dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plans View -->
+            <section id="plans-view" class="view">
+                <div class="plans-section">
+                    <div class="section-header">
+                        <h2>الخطط والمجلدات</h2>
+                        <p>أنشئ خططك ونظمها في مجلدات</p>
+                    </div>
+
+                    <div class="plans-actions">
+                        <div class="add-folder-section">
+                            <input 
+                                type="text" 
+                                id="folderNameInput" 
+                                placeholder="اسم المجلد الجديد..."
+                                class="folder-input"
+                            >
+                            <button id="addFolderBtn" class="btn btn-primary">
+                                إنشاء مجلد
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="folders-grid" id="foldersGrid">
+                        <!-- Folders will be added here dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Completed View -->
+            <section id="completed-view" class="view">
+                <div class="completed-section">
+                    <div class="section-header">
+                        <h2>المهام المكتملة</h2>
+                        <p>عرض جميع المهام التي تم إنجازها</p>
+                    </div>
+
+                    <div class="completed-controls">
+                        <div class="bulk-actions">
+                            <button class="btn btn-outline" id="moveToActiveBtn">
+                                نقل المحدد إلى نشطة
+                            </button>
+                            <button class="btn btn-danger" id="deleteCompletedBtn">
+                                حذف المحدد
+                            </button>
+                        </div>
+                        <div class="completed-stats">
+                            <span>المجموع: <strong id="totalCompleted">0</strong></span>
+                            <span>محدد: <strong id="selectedCompleted">0</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="completed-list" id="completedList">
+                        <!-- Completed tasks will be added here dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Folder Modal -->
+    <div id="folderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalFolderTitle">المجلد</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="folder-tasks">
+                    <div class="task-controls">
+                        <div class="bulk-actions">
+                            <button class="btn btn-outline" id="selectAllTasks">
+                                تحديد الكل
+                            </button>
+                            <button class="btn btn-outline" id="moveSelectedToActive">
+                                نقل المحدد إلى نشطة
+                            </button>
+                            <button class="btn btn-danger" id="deleteSelectedTasks">
+                                حذف المحدد
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="reorder-info">
+                        <small>💡 يمكنك سحب المهام أو استخدام الأزرار لإعادة الترتيب</small>
+                    </div>
+                    
+                    <div class="add-task-section">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            placeholder="أضف مهمة جديدة..."
+                            class="task-input"
+                        >
+                        <button id="addTaskBtn" class="btn btn-primary">
+                            إضافة
+                        </button>
+                    </div>
+                    
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be added here dynamically -->
+                    </div>
+                    
+                    <div class="drag-help">
+                        <small>💡 اسحب المهام لتغيير ترتيبها داخل المجلد</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
